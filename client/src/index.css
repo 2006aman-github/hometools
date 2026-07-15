@@ -1,0 +1,521 @@
+/* =========================================================================
+   Drop — design tokens
+   Palette: cool "ink & water" theme — a deep cobalt drop settling into a
+   quiet surface, with a teal ripple as the secondary accent.
+   Type: Space Grotesk (display/brand), Inter (body/UI), JetBrains Mono
+   (timestamps, counters, kbd hints — anything "data-like").
+   ========================================================================= */
+
+:root {
+  --bg: #F3F6FA;
+  --surface: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --text: #131A24;
+  --text-muted: #5B6B7D;
+  --text-faint: #9AA7B8;
+  --accent: #2454C7;
+  --accent-strong: #1B3F9E;
+  --accent-2: #17B8AE;
+  --border: #E1E7EF;
+  --danger: #E0483E;
+  --danger-bg: #FDEDEC;
+
+  --shadow-sm: 0 1px 2px rgba(19, 26, 36, 0.04), 0 1px 1px rgba(19, 26, 36, 0.03);
+  --shadow-md: 0 8px 24px rgba(19, 26, 36, 0.08), 0 2px 6px rgba(19, 26, 36, 0.04);
+  --shadow-lg: 0 16px 40px rgba(19, 26, 36, 0.12), 0 4px 10px rgba(19, 26, 36, 0.05);
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0E141B;
+    --surface: #171F29;
+    --surface-raised: #1C2531;
+    --text: #EDF1F6;
+    --text-muted: #8C9BB0;
+    --text-faint: #5B6B7D;
+    --accent: #6C93FF;
+    --accent-strong: #8FAAFF;
+    --accent-2: #37D6C9;
+    --border: #263140;
+    --danger: #FF6B61;
+    --danger-bg: rgba(255, 107, 97, 0.12);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.45);
+
+    color-scheme: dark;
+  }
+}
+
+/* Manual overrides win over the system preference, if you ever add a toggle. */
+:root[data-theme="light"] {
+  --bg: #F3F6FA; --surface: #FFFFFF; --surface-raised: #FFFFFF; --text: #131A24;
+  --text-muted: #5B6B7D; --text-faint: #9AA7B8; --accent: #2454C7; --accent-strong: #1B3F9E;
+  --accent-2: #17B8AE; --border: #E1E7EF; --danger: #E0483E; --danger-bg: #FDEDEC;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0E141B; --surface: #171F29; --surface-raised: #1C2531; --text: #EDF1F6;
+  --text-muted: #8C9BB0; --text-faint: #5B6B7D; --accent: #6C93FF; --accent-strong: #8FAAFF;
+  --accent-2: #37D6C9; --border: #263140; --danger: #FF6B61; --danger-bg: rgba(255, 107, 97, 0.12);
+  color-scheme: dark;
+}
+
+/* =========================================================================
+   Reset & base
+   ========================================================================= */
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button, textarea, input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+a { color: inherit; }
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+/* Visible keyboard focus everywhere, without adding an outline on mouse click. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* =========================================================================
+   Layout
+   ========================================================================= */
+
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+}
+
+.app__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 2px 22px;
+}
+
+.app__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app__logo {
+  width: 26px;
+  height: 26px;
+  display: inline-block;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--accent-2), var(--accent) 70%);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.app__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
+.status__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.status--online .status__dot {
+  background: var(--accent-2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-2) 25%, transparent);
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-2) 20%, transparent); }
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-2) 12%, transparent); }
+}
+
+.app__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.app__footer {
+  text-align: center;
+  padding-top: 28px;
+  color: var(--text-faint);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.app__footer p { margin: 0; }
+
+/* =========================================================================
+   Composer (input + add button)
+   ========================================================================= */
+
+.composer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 16px 14px;
+  box-shadow: var(--shadow-md);
+}
+
+.composer__textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 84px;
+  max-height: 40vh;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-family: var(--font-body);
+}
+
+.composer__textarea::placeholder {
+  color: var(--text-faint);
+}
+
+.composer__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.composer__count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-faint);
+}
+
+.composer__count--warn {
+  color: var(--danger);
+}
+
+.composer__hint {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 2px 6px;
+  border-radius: 6px;
+  opacity: 0.85;
+}
+
+/* Generic large, touch-friendly button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.98rem;
+  padding: 13px 22px;
+  border-radius: var(--radius-md);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+  min-height: 48px;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* The "Drop" button — the signature element. A teardrop silhouette
+   (asymmetric corner radius) rather than a generic pill or rectangle,
+   echoing the app's whole "drop" metaphor. */
+.btn--drop {
+  background: linear-gradient(160deg, var(--accent-2), var(--accent) 65%);
+  color: white;
+  border-radius: 50% 50% 50% 6px / 55% 55% 55% 6px;
+  padding: 13px 26px 13px 22px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+.btn--drop:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn--drop:not(:disabled):active {
+  transform: translateY(0);
+}
+
+.btn__drop-icon {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: white;
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+/* =========================================================================
+   Clipboard list & cards
+   ========================================================================= */
+
+.clip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 16px 16px 12px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card__text {
+  margin: 0 0 12px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text);
+}
+
+.card__link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-underline-offset: 2px;
+}
+.card__link:hover {
+  text-decoration-color: var(--accent);
+}
+
+.card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.card__time {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-faint);
+}
+
+.card__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 9px 13px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  min-height: 40px;
+}
+
+.icon-btn:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+}
+
+.icon-btn:active {
+  transform: scale(0.96);
+}
+
+.icon-btn--success {
+  color: var(--accent-2);
+  background: color-mix(in srgb, var(--accent-2) 12%, transparent);
+}
+
+.icon-btn--danger:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.icon-btn__label {
+  white-space: nowrap;
+}
+
+/* =========================================================================
+   Enter / exit animation
+   "Ink drop" motif: new cards ripple in with a brief accent-colored glow;
+   deleted cards dissolve — soften, shrink, and fade, like ink dispersing.
+   ========================================================================= */
+
+.card--entering {
+  animation: cardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  60% {
+    opacity: 1;
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+.card--leaving {
+  animation: cardLeave 0.32s cubic-bezier(0.4, 0, 1, 1) both;
+  pointer-events: none;
+}
+
+@keyframes cardLeave {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.92) translateY(-2px);
+    filter: blur(3px);
+  }
+}
+
+/* =========================================================================
+   Empty state
+   ========================================================================= */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 56px 24px 40px;
+  color: var(--text-faint);
+  animation: cardEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.empty-state__drop {
+  color: var(--text-faint);
+  margin-bottom: 6px;
+  animation: floatDrop 3.2s ease-in-out infinite;
+}
+
+@keyframes floatDrop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.empty-state__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.empty-state__subtitle {
+  font-size: 0.88rem;
+  max-width: 32ch;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* =========================================================================
+   Responsive tweaks
+   ========================================================================= */
+
+@media (min-width: 480px) {
+  .app { padding: 32px 24px 40px; }
+  .app__title { font-size: 1.65rem; }
+}
+
+@media (max-width: 380px) {
+  .composer__hint { display: none; }
+  .icon-btn__label { display: none; }
+  .icon-btn { padding: 10px; }
+}
